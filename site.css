@@ -29,7 +29,7 @@ a:hover { color: var(--gold); }
 .mast, .mast nav, .brand, .primary, .contact-inner, footer { display: flex; align-items: center; }
 .mast { justify-content: space-between; padding-block: clamp(18px, 2vw, 30px); border-bottom: 1px solid var(--line); }
 .brand { gap: 12px; }
-.brand img { width: clamp(34px, 3.2vw, 56px); height: auto; }
+.brand img { width: clamp(44px, 3.6vw, 58px); height: auto; }
 .brand > span { font-size: clamp(27px, 2.2vw, 38px); line-height: .96; letter-spacing: -.04em; }
 .brand small { display: block; font: .55rem/1.6 DM, Arial, sans-serif; text-transform: uppercase; letter-spacing: .15em; }
 .mast nav { gap: clamp(20px, 2.9vw, 48px); font-size: .86rem; }
