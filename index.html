@@ -8,7 +8,7 @@
   <title>Wireless Consulting Group | Business transformation in Thailand</title>
   <link rel="icon" href="./assets/wcg-ivory-enamel.png" type="image/png">
   <link rel="preload" href="./assets/serif.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="./site.css?v=about-wcg">
+  <link rel="stylesheet" href="./site.css?v=team-reveal">
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -104,5 +104,21 @@
     </section>
   </main>
   <footer class="bounds"><span>Wireless Consulting Group</span><a href="#top">Back to top ↑</a></footer>
+  <script>
+    if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.replace('awaiting-reveal', 'revealed');
+            observer.unobserve(entry.target);
+          }
+        }
+      }, { threshold: 0.08 });
+      for (const member of document.querySelectorAll('.team-member')) {
+        member.classList.add('awaiting-reveal');
+        observer.observe(member);
+      }
+    }
+  </script>
 </body>
 </html>

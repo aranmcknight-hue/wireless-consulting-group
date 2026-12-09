@@ -39,7 +39,6 @@ a:hover { color: var(--gold); }
 .cover-copy { position: relative; z-index: 1; }
 .eyebrow, figcaption { font-size: .68rem; letter-spacing: .15em; line-height: 1.5; text-transform: uppercase; }
 .eyebrow { display: flex; align-items: center; gap: 12px; color: var(--gold); }
-.eyebrow::before { content: ""; width: 25px; height: 1px; background: currentColor; }
 h1 { font-size: clamp(62px, 6.6vw, 124px); line-height: .94; margin: 24px 0 21px; }
 .intro, .section-intro > p:last-child, .examples p, .steps p { font-size: clamp(1rem, 1.06vw, 1.18rem); line-height: 1.62; text-wrap: pretty; }
 .intro { color: var(--muted); max-width: 40ch; }
@@ -59,8 +58,8 @@ h2 { font-size: clamp(48px, 4.9vw, 92px); line-height: 1; margin: 18px 0; }
 details { border-bottom: 1px solid #99a697; }
 summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 18px; padding-block: 18px; font-size: clamp(25px, 2.32vw, 43px); line-height: 1.16; }
 summary::-webkit-details-marker { display: none; }
-summary::after { flex: none; content: '+'; font: 300 1.3rem/1 DM, sans-serif; }
-details[open] summary::after { content: '−'; }
+summary::after { content: ''; flex: none; width: .42em; height: .42em; margin-right: .12em; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+details[open] summary::after { transform: rotate(225deg); }
 summary:hover { color: #4c6341; }
 .examples p { color: #3e5148; max-width: 55ch; padding: 0 24px 24px 0; }
 .approach { padding-block: clamp(64px, 6vw, 110px); }
@@ -75,6 +74,16 @@ summary:hover { color: #4c6341; }
 .team-intro { max-width: 62ch; margin: 0 0 32px; line-height: 1.6; }
 .team-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(20px,3vw,54px); }
 .team-bio { padding-top: 20px; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .team-member.awaiting-reveal { opacity: 0; }
+  .team-member.revealed { animation: team-fade-in .7s ease-out both; }
+  .team-member:focus-within { opacity: 1; animation: none; }
+  @keyframes team-fade-in { from { opacity: 0; } to { opacity: 1; } }
+}
+@media screen and (min-width: 701px) and (prefers-reduced-motion: no-preference) {
+  .team-member.revealed:nth-child(2) { animation-delay: .12s; }
+  .team-member.revealed:nth-child(3) { animation-delay: .24s; }
+}
 .team-member img { display: block; width: 100%; height: auto; }
 .team-bio h3 { font: 400 clamp(30px, 3.2vw, 52px)/1.12 Instrument, Georgia, serif; margin: 12px 0 16px; }
 .team-bio > p:not(.eyebrow) { line-height: 1.68; }
