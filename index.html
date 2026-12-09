@@ -8,7 +8,9 @@
   <title>Wireless Consulting Group | Business transformation in Thailand</title>
   <link rel="icon" href="./assets/wcg-ivory-enamel.png" type="image/png">
   <link rel="preload" href="./assets/serif.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="./site.css?v=team-reveal">
+  <link rel="alternate" hreflang="en" href="./index.html">
+  <link rel="alternate" hreflang="th" href="./th.html">
+  <link rel="stylesheet" href="./site.css?v=bilingual">
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -22,6 +24,7 @@
       <a href="#approach">Our approach</a>
       <a href="#team">About us</a>
       <a class="nav-contact" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+      <a class="language" href="./th.html" lang="th" hreflang="th">ไทย</a>
     </nav>
   </header>
   <main id="main">
@@ -97,7 +100,8 @@
           <a class="email" href="mailto:enquiries@wirelessconsultinggroup.com">enquiries@wirelessconsultinggroup.com <span aria-hidden="true">↗</span></a>
         </div>
         <div class="card">
-          <img src="./assets/contact-qr.png" width="96" height="96" alt="Scan to save our contact details" loading="lazy">
+          <a href="tel:+66957185904">Call +66 95-718-5904</a>
+          <a href="https://wa.me/66957185904">Message us on WhatsApp <span aria-hidden="true">↗</span></a>
           <a href="./assets/contact.vcf" download>Save contact card <span aria-hidden="true">↓</span></a>
         </div>
       </div>
@@ -105,6 +109,10 @@
   </main>
   <footer class="bounds"><span>Wireless Consulting Group</span><a href="#top">Back to top ↑</a></footer>
   <script>
+    const languageLink = document.querySelector('.language');
+    const updateLanguageLink = () => { languageLink.hash = location.hash; };
+    updateLanguageLink();
+    window.addEventListener('hashchange', updateLanguageLink);
     if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
       const observer = new IntersectionObserver(entries => {
         for (const entry of entries) {
