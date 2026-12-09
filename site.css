@@ -68,6 +68,16 @@ summary:hover { color: #4c6341; }
 .steps > div { border-top: 1px solid var(--line); padding-top: 18px; }
 .steps h3 { font-size: clamp(29px, 2.5vw, 44px); line-height: 1.2; margin-bottom: 10px; }
 .steps p { color: var(--muted); max-width: 44ch; }
+.team { background: var(--cream); color: var(--forest); }
+.team-inner { padding-block: clamp(52px, 5vw, 88px); }
+.team-inner > h2 { margin: 0 0 28px; }
+.team-inner em, .team-bio .eyebrow { color: #52694f; }
+.team-member { display: grid; grid-template-columns: minmax(180px, 320px) minmax(0, 52ch); gap: clamp(28px, 5vw, 80px); align-items: center; }
+.team-member img { display: block; width: 100%; height: auto; }
+.team-bio h3 { font: 400 clamp(38px, 4vw, 62px)/1.12 Instrument, Georgia, serif; margin: 12px 0 16px; }
+.team-bio > p:not(.eyebrow) { line-height: 1.68; }
+.team-bio a { display: inline-block; margin-top: 20px; border-bottom: 1px solid currentColor; }
+.team-bio a:hover { color: #52694f; }
 .contact { background: var(--deep); }
 .contact-inner { justify-content: space-between; gap: 32px; padding-block: clamp(44px, 5vw, 90px); }
 .email, .card a { border-bottom: 1px solid #e6c59185; padding-bottom: .22em; overflow-wrap: anywhere; }
@@ -82,7 +92,9 @@ footer { justify-content: space-between; padding-block: 20px; font-size: .78rem;
 }
 @media (max-width: 700px) {
   .mast nav { gap: 14px; font-size: .78rem; }
-  .mast nav > a:first-child { display: none; }
+  .mast nav > a:first-child, .mast nav > a[href="#approach"] { display: none; }
+  .team-member { grid-template-columns: 1fr; }
+  .team-member img { max-width: 320px; }
   .brand { gap: 7px; }
   .brand small { font-size: .48rem; }
   .nav-contact { padding: 7px 10px; }
