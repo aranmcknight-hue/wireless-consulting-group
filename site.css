@@ -3,7 +3,7 @@
 @font-face { font-family: DM; src: url(assets/sans.ttf); font-display: swap; }
 
 :root {
-  --forest: #192f2c;
+  --forest: #023a2b;
   --deep: #112522;
   --cream: #f6f3eb;
   --gold: #e6c591;
@@ -30,6 +30,7 @@ a:hover { color: var(--gold); }
 .mast { justify-content: space-between; padding-block: clamp(18px, 2vw, 30px); border-bottom: 1px solid var(--line); }
 .brand { gap: 12px; }
 .brand img { width: clamp(44px, 3.6vw, 58px); height: auto; }
+.brand img { mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent), linear-gradient(to bottom, transparent, black 8%, black 92%, transparent); mask-composite: intersect; }
 .brand > span { font-size: clamp(27px, 2.2vw, 38px); line-height: .96; letter-spacing: -.04em; }
 .brand small { display: block; font: .55rem/1.6 DM, Arial, sans-serif; text-transform: uppercase; letter-spacing: .15em; }
 .mast nav { gap: clamp(20px, 2.9vw, 48px); font-size: .86rem; }
