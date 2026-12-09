@@ -1,0 +1,28 @@
+{
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      ".firebaserc",
+      ".firebase/**",
+      ".git/**",
+      "**/.*",
+      "**/.*/**",
+      "**/node_modules/**",
+      "firebase-debug*.log"
+    ],
+    "cleanUrls": true,
+    "trailingSlash": false,
+    "headers": [
+      {
+        "source": "/assets/contact.vcf",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "text/vcard; charset=utf-8"
+          }
+        ]
+      }
+    ]
+  }
+}
